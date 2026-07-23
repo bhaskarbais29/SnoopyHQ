@@ -1,8 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Anyone signed in (anonymously) can read/write within a room they know the code for.
-    // The 6-character random code is the "shared secret" — same trust model as a private link.
     match /rooms/{roomCode} {
       allow read, create: if request.auth != null;
 
