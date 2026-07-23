@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SnoopyHQ</title>
+<meta name="theme-color" content="#F5EFE3" />
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="SnoopyHQ" />
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ONBOARDING: shown until a room is joined -->
+<div id="onboard" class="onboard hidden">
+  <div class="onboard-card">
+    <div style="font-size:34px;">🌿</div>
+    <h1>SnoopyHQ</h1>
+    <p>A cozy shared board for the two of you — notes, journal thoughts, and little doodles.</p>
+    <button id="btnCreate" class="onboard-btn primary">Start a new HQ</button>
+    <button id="btnShowJoin" class="onboard-btn secondary">I have a code</button>
+    <div id="joinRow" class="hidden">
+      <input id="joinCode" class="code-input" maxlength="6" placeholder="ABC123" />
+      <button id="btnJoin" class="onboard-btn primary">Join</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app" class="hidden">
+  <header class="app-header">
+    <h1 class="app-title"><span class="dot"></span>SnoopyHQ</h1>
+    <div class="header-actions">
+      <button id="btnShare" class="icon-btn" title="Invite">🔗</button>
+      <button id="btnLeave" class="icon-btn" title="Leave HQ">⎋</button>
+    </div>
+  </header>
+
+  <div class="board-wrap">
+    <div id="boardEmpty" class="board-empty hidden">
+      <span class="big">It's quiet in here…</span>
+      Leave the first note or doodle for each other.
+    </div>
+    <div id="board" class="board"></div>
+  </div>
+
+  <button id="fab" class="fab" title="Add note">+</button>
+</div>
+
+<!-- COMPOSER SHEET -->
+<div id="overlay" class="overlay hidden">
+  <div class="sheet">
+    <div class="sheet-tabs">
+      <button id="tabWrite" class="sheet-tab active">✏️ Write</button>
+      <button id="tabDraw" class="sheet-tab">🎨 Draw</button>
+    </div>
+
+    <div id="paneWrite">
+      <textarea id="noteText" class="note-input" placeholder="What's on your mind..."></textarea>
+      <div class="swatches">
+        <button class="swatch c-rose selected" data-color="rose"></button>
+        <button class="swatch c-sage" data-color="sage"></button>
+        <button class="swatch c-mustard" data-color="mustard"></button>
+        <button class="swatch c-sky" data-color="sky"></button>
+        <button class="swatch c-lilac" data-color="lilac"></button>
+      </div>
+    </div>
+
+    <div id="paneDraw" class="hidden">
+      <canvas id="drawCanvas" width="480" height="360"></canvas>
+      <div class="draw-tools">
+        <button class="brush-dot selected" data-brush="3" style="width:14px;height:14px;"></button>
+        <button class="brush-dot" data-brush="6"></button>
+        <button class="brush-dot" data-brush="12" style="width:28px;height:28px;"></button>
+        <input id="brushColor" type="color" value="#4A3F35" style="width:34px;height:30px;border:none;background:none;" />
+        <button id="btnUndo" class="text-btn">Undo</button>
+        <button id="btnClear" class="text-btn">Clear</button>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <button id="btnCancel" class="text-btn">Cancel</button>
+      <button id="btnSave" class="save-btn">Pin it</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+
+<!-- Firebase (CDN, compat build for simplicity) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
